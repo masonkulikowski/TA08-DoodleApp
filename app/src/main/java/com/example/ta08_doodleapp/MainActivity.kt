@@ -44,6 +44,12 @@ fun DoodleApp(modifier: Modifier = Modifier) {
     val strokes = remember { mutableStateListOf<DrawingPen>() }
 
     Column(modifier = modifier.fillMaxSize()) {
+        ToolPanel(
+            brushSize = brushSize,
+            onSizeChange = { brushSize = it },
+            onColorChange = { brushColor = it },
+        )
+
         DrawingPanel(
             modifier = Modifier.weight(1f),
             strokes = strokes,
@@ -51,6 +57,7 @@ fun DoodleApp(modifier: Modifier = Modifier) {
             brushSize = brushSize,
             onStrokeComplete = { strokes.add(it)}
         )
+
     }
 }
 
