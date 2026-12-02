@@ -71,6 +71,7 @@ fun ToolPanel(
     onColorChange: (Color) -> Unit,
     onClearCanvas: () -> Unit,
     onSave: () -> Unit,
+    canSave: Boolean,
 ) {
     var red by remember { mutableFloatStateOf(0f) }
     var green by remember { mutableFloatStateOf(0f) }
@@ -156,7 +157,7 @@ fun ToolPanel(
                 Text("Clear Canvas", style = PanelTextStyle)
             }
 
-            PanelButton(onClick = onSave) {
+            PanelButton(onClick = onSave, enabled = canSave) {
                 Icon(
                     painter = painterResource(R.drawable.ic_download),
                     contentDescription = "Save drawing as PNG",
@@ -168,13 +169,20 @@ fun ToolPanel(
 }
 
 @Composable
-private fun PanelButton(onClick: () -> Unit, content: @Composable RowScope.() -> Unit) {
+private fun PanelButton(
+    onClick: () -> Unit,
+    enabled: Boolean = true,
+    content: @Composable RowScope.() -> Unit
+) {
     OutlinedButton(
         onClick = onClick,
-        border = BorderStroke(1.dp, Color.Black),
+        enabled = enabled,
+        border = BorderStroke(1.dp, if (enabled) Color.Black else Color.LightGray),
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = Color.White,
-            contentColor = PanelTextColor
+            contentColor = PanelTextColor,
+            disabledContainerColor = Color.White.copy(alpha = 0.6f),
+            disabledContentColor = Color.LightGray
         ),
         content = content
     )

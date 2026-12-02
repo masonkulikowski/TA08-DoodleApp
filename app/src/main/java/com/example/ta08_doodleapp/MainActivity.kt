@@ -58,7 +58,7 @@ fun DoodleApp(modifier: Modifier = Modifier) {
     val saveLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("image/png")
     ) { uri ->
-        if (uri == null || canvasSize == IntSize.Zero) return@rememberLauncherForActivityResult
+        if (uri == null || canvasSize == IntSize.Zero || strokes.isEmpty()) return@rememberLauncherForActivityResult
         val bitmap = renderDrawing(strokes.toList(), canvasSize)
         scope.launch {
             val saved = savePng(context, bitmap, uri)
@@ -78,6 +78,7 @@ fun DoodleApp(modifier: Modifier = Modifier) {
                 val stamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
                 saveLauncher.launch("doodle_$stamp.png")
             },
+            canSave = strokes.isNotEmpty(),
         )
 
         HorizontalDivider(thickness = 2.dp, color = Color.Black)
