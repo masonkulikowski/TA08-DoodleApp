@@ -138,7 +138,10 @@ fun ToolPanel(
                 OutlinedButton(
                     onClick = { colorMenuOpen = true },
                     border = BorderStroke(1.dp, Color.Black),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = PanelTextColor)
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        containerColor = Color.White,
+                        contentColor = PanelTextColor
+                    )
                 ) {
                     Box(
                         modifier = Modifier
@@ -208,7 +211,10 @@ fun ToolPanel(
             OutlinedButton(
                 onClick = onClearCanvas,
                 border = BorderStroke(1.dp, Color.Black),
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = PanelTextColor)
+                colors = ButtonDefaults.outlinedButtonColors(
+                    containerColor = Color.White,
+                    contentColor = PanelTextColor
+                )
             ) {
                 Text("Clear Canvas", style = PanelTextStyle)
             }
