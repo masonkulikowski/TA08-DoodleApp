@@ -1,7 +1,6 @@
 package com.example.ta08_doodleapp
 
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -12,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -38,8 +39,15 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             TA08DoodleAppTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    DoodleApp(modifier = Modifier.padding(innerPadding))
+                val snackbarHostState = remember { SnackbarHostState() }
+                Scaffold(
+                    modifier = Modifier.fillMaxSize(),
+                    snackbarHost = { SnackbarHost(snackbarHostState) }
+                ) { innerPadding ->
+                    DoodleApp(
+                        modifier = Modifier.padding(innerPadding),
+                        snackbarHostState = snackbarHostState
+                    )
                 }
             }
         }
@@ -47,7 +55,10 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun DoodleApp(modifier: Modifier = Modifier) {
+fun DoodleApp(
+    modifier: Modifier = Modifier,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() }
+) {
     var brushSize by remember { mutableFloatStateOf(8f) }
     var brushColor by remember { mutableStateOf(Color.Black) }
     val strokes = remember { mutableStateListOf<DrawingPen>() }
@@ -63,7 +74,7 @@ fun DoodleApp(modifier: Modifier = Modifier) {
         scope.launch {
             val saved = savePng(context, bitmap, uri)
             val message = if (saved) "Drawing saved" else "Couldn't save drawing"
-            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            snackbarHostState.showSnackbar(message)
         }
     }
 
