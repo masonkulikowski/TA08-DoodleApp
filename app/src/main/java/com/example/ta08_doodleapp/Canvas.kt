@@ -1,16 +1,17 @@
 package com.example.ta08_doodleapp
 
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.runtime.remember
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.pointer.pointerInput
 
 @Composable
@@ -38,41 +39,26 @@ fun DrawingPanel(
                         change.consume()
                     },
                     onDragEnd = {
-                        onStrokeComplete(
-                            DrawingPen(
-                                currentPoints.toList(),
-                                brushColor,
-                                brushSize
-                            )
-                        )
+                        onStrokeComplete(DrawingPen(currentPoints.toList(), brushColor, brushSize))
                         currentPoints.clear()
                     },
-                    onDragCancel = {
-                        currentPoints.clear()
-                    }
+                    onDragCancel = { currentPoints.clear() }
                 )
             }
     ) {
-        strokes.forEach { stroke ->
-            stroke.points.zipWithNext().forEach { (start, end) ->
-                drawLine(
-                    color = stroke.color,
-                    start = start,
-                    end = end,
-                    strokeWidth = stroke.width,
-                    cap = StrokeCap.Round
-                )
-            }
-        }
-        currentPoints.zipWithNext().forEach { (start, end) ->
-            drawLine(
-                color = brushColor,
-                start = start,
-                end = end,
-                strokeWidth = brushSize,
-                cap = StrokeCap.Round
-            )
-        }
+        strokes.forEach { drawStroke(it.points, it.color, it.width) }
+        drawStroke(currentPoints, brushColor, brushSize)
     }
 }
 
+private fun DrawScope.drawStroke(points: List<Offset>, color: Color, width: Float) {
+    points.zipWithNext().forEach { (start, end) ->
+        drawLine(
+            color = color,
+            start = start,
+            end = end,
+            strokeWidth = width,
+            cap = StrokeCap.Round
+        )
+    }
+}

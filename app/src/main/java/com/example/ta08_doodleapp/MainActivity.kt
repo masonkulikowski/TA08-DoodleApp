@@ -1,26 +1,26 @@
 package com.example.ta08_doodleapp
 
-import androidx.compose.ui.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.ta08_doodleapp.ui.theme.TA08DoodleAppTheme
-import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.ui.unit.dp
+import com.example.ta08_doodleapp.ui.theme.TA08DoodleAppTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,9 +29,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             TA08DoodleAppTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    DoodleApp(
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    DoodleApp(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
@@ -42,7 +40,6 @@ class MainActivity : ComponentActivity() {
 fun DoodleApp(modifier: Modifier = Modifier) {
     var brushSize by remember { mutableFloatStateOf(8f) }
     var brushColor by remember { mutableStateOf(Color.Black) }
-
     val strokes = remember { mutableStateListOf<DrawingPen>() }
 
     Column(modifier = modifier.fillMaxSize()) {
@@ -61,15 +58,14 @@ fun DoodleApp(modifier: Modifier = Modifier) {
             strokes = strokes,
             brushColor = brushColor,
             brushSize = brushSize,
-            onStrokeComplete = { strokes.add(it)}
+            onStrokeComplete = { strokes.add(it) }
         )
-
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun DoodleAppPreview() {
     TA08DoodleAppTheme {
         DoodleApp()
     }
