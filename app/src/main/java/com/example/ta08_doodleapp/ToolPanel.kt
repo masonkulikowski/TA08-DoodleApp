@@ -98,6 +98,7 @@ fun ToolPanel(
     brushColor: Color,
     onSizeChange: (Float) -> Unit,
     onColorChange: (Color) -> Unit,
+    onClearCanvas: () -> Unit,
 ) {
     var red by remember { mutableFloatStateOf(0f) }
     var green by remember { mutableFloatStateOf(0f) }
@@ -132,72 +133,84 @@ fun ToolPanel(
             }
         }
 
-        Box {
-            OutlinedButton(
-                onClick = { colorMenuOpen = true },
-                border = BorderStroke(1.dp, Color.Black),
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = PanelTextColor)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(20.dp)
-                        .background(selectedColor, CircleShape)
-                        .border(1.dp, Color.DarkGray, CircleShape)
-                )
-                Spacer(Modifier.width(8.dp))
-                Text("Color", style = PanelTextStyle)
-            }
-
-            DropdownMenu(
-                expanded = colorMenuOpen,
-                onDismissRequest = { colorMenuOpen = false },
-                modifier = Modifier.width(280.dp)
-            ) {
-                Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                    Text("Red: ${(red * 255).toInt()}", style = PanelTextStyle, color = PanelTextColor)
-                    Slider(
-                        value = red,
-                        onValueChange = { red = it },
-                        valueRange = 0f..1f
-                    )
-
-                    Text("Green: ${(green * 255).toInt()}", style = PanelTextStyle, color = PanelTextColor)
-                    Slider(
-                        value = green,
-                        onValueChange = { green = it },
-                        valueRange = 0f..1f
-                    )
-
-                    Text("Blue: ${(blue * 255).toInt()}", style = PanelTextStyle, color = PanelTextColor)
-                    Slider(
-                        value = blue,
-                        onValueChange = { blue = it },
-                        valueRange = 0f..1f
-                    )
-
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box {
+                OutlinedButton(
+                    onClick = { colorMenuOpen = true },
+                    border = BorderStroke(1.dp, Color.Black),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = PanelTextColor)
+                ) {
                     Box(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .height(40.dp)
-                            .background(selectedColor)
-                            .border(1.dp, Color.DarkGray)
+                            .size(20.dp)
+                            .background(selectedColor, CircleShape)
+                            .border(1.dp, Color.DarkGray, CircleShape)
                     )
-
-                    Spacer(Modifier.height(8.dp))
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Button(onClick = {
-                            onColorChange(selectedColor)
-                            colorMenuOpen = false
-                        }) {
-                            Text("Select Color", style = PanelTextStyle)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Color", style = PanelTextStyle)
+                }
+    
+                DropdownMenu(
+                    expanded = colorMenuOpen,
+                    onDismissRequest = { colorMenuOpen = false },
+                    modifier = Modifier.width(280.dp)
+                ) {
+                    Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                        Text("Red: ${(red * 255).toInt()}", style = PanelTextStyle, color = PanelTextColor)
+                        Slider(
+                            value = red,
+                            onValueChange = { red = it },
+                            valueRange = 0f..1f
+                        )
+    
+                        Text("Green: ${(green * 255).toInt()}", style = PanelTextStyle, color = PanelTextColor)
+                        Slider(
+                            value = green,
+                            onValueChange = { green = it },
+                            valueRange = 0f..1f
+                        )
+    
+                        Text("Blue: ${(blue * 255).toInt()}", style = PanelTextStyle, color = PanelTextColor)
+                        Slider(
+                            value = blue,
+                            onValueChange = { blue = it },
+                            valueRange = 0f..1f
+                        )
+    
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(40.dp)
+                                .background(selectedColor)
+                                .border(1.dp, Color.DarkGray)
+                        )
+    
+                        Spacer(Modifier.height(8.dp))
+    
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.End,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Button(onClick = {
+                                onColorChange(selectedColor)
+                                colorMenuOpen = false
+                            }) {
+                                Text("Select Color", style = PanelTextStyle)
+                            }
                         }
                     }
                 }
+            }
+
+            Spacer(Modifier.width(12.dp))
+
+            OutlinedButton(
+                onClick = onClearCanvas,
+                border = BorderStroke(1.dp, Color.Black),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = PanelTextColor)
+            ) {
+                Text("Clear Canvas", style = PanelTextStyle)
             }
         }
     }

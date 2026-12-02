@@ -51,6 +51,7 @@ fun DoodleApp(modifier: Modifier = Modifier) {
             brushColor = brushColor,
             onSizeChange = { brushSize = it },
             onColorChange = { brushColor = it },
+            onClearCanvas = { strokes.clear() },
         )
 
         HorizontalDivider(thickness = 2.dp, color = Color.Black)
