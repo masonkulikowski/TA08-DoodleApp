@@ -13,6 +13,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.IntSize
 
 @Composable
 fun DrawingPanel(
@@ -20,13 +22,15 @@ fun DrawingPanel(
     strokes: List<DrawingPen>,
     brushColor: Color,
     brushSize: Float,
-    onStrokeComplete: (DrawingPen) -> Unit
+    onStrokeComplete: (DrawingPen) -> Unit,
+    onSizeChanged: (IntSize) -> Unit = {}
 ) {
     val currentPoints = remember { mutableStateListOf<Offset>() }
 
     Canvas(
         modifier = modifier
             .fillMaxSize()
+            .onSizeChanged(onSizeChanged)
             .background(Color.White)
             .pointerInput(brushColor, brushSize) {
                 detectDragGestures(
@@ -51,7 +55,7 @@ fun DrawingPanel(
     }
 }
 
-private fun DrawScope.drawStroke(points: List<Offset>, color: Color, width: Float) {
+internal fun DrawScope.drawStroke(points: List<Offset>, color: Color, width: Float) {
     points.zipWithNext().forEach { (start, end) ->
         drawLine(
             color = color,
