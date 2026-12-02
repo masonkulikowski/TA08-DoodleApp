@@ -28,12 +28,74 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 
 private val ToolPanelBackground = Color(0xFFE6D2B5)
+
+private val PanelTextColor = Color(0xFF3B2A1A)
+
+private val PanelTextStyle = TextStyle(
+    fontFamily = FontFamily.SansSerif,
+    fontWeight = FontWeight.Medium,
+    fontSize = 17.sp,
+    lineHeight = 24.sp,
+    letterSpacing = 0.25.sp
+)
+
+private val PanelSmallTextStyle = PanelTextStyle.copy(
+    fontWeight = FontWeight.Normal,
+    fontSize = 13.sp,
+    lineHeight = 18.sp
+)
+
+@Composable
+private fun BrushSquigglePreview(brushSize: Float, color: Color) {
+    val shape = RoundedCornerShape(8.dp)
+    Canvas(
+        modifier = Modifier
+            .size(width = 100.dp, height = 56.dp)
+            .clip(shape)
+            .background(Color.White)
+            .border(1.dp, Color.DarkGray, shape)
+    ) {
+        val inset = brushSize / 2f + 4f
+        val length = (size.width - 2 * inset).coerceAtLeast(0f)
+        val mid = size.height / 2f
+        val amp = (size.height / 2f - inset).coerceAtLeast(0f)
+
+        val path = Path().apply {
+            moveTo(inset, mid)
+            cubicTo(
+                inset + length / 6f, mid - amp,
+                inset + length / 3f, mid - amp, inset + length / 2f, mid)
+            cubicTo(
+                inset + 2 * length / 3f, mid + amp,
+                inset + 5 * length / 6f, mid + amp, inset + length, mid)
+        }
+        drawPath(
+            path = path,
+            color = color,
+            style = Stroke(width = brushSize, cap = StrokeCap.Round, join = StrokeJoin.Round)
+        )
+    }
+}
 
 @Composable
 fun ToolPanel(
     brushSize: Float,
+    brushColor: Color,
     onSizeChange: (Float) -> Unit,
     onColorChange: (Color) -> Unit,
 ) {
@@ -54,16 +116,28 @@ fun ToolPanel(
             .background(ToolPanelBackground)
             .padding(16.dp),
     ) {
-        Text("Brush Size: ${brushSize.toInt()}")
+        Text("Brush Size", style = PanelTextStyle, color = PanelTextColor)
 
-        Slider(
-            value = brushSize,
-            onValueChange = onSizeChange,
-            valueRange = 1f..50f
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Slider(
+                value = brushSize,
+                onValueChange = onSizeChange,
+                valueRange = 1f..50f,
+                modifier = Modifier.weight(1f)
+            )
+            Spacer(Modifier.width(12.dp))
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                BrushSquigglePreview(brushSize = brushSize, color = brushColor)
+                Text("${brushSize.toInt()} px", style = PanelSmallTextStyle, color = PanelTextColor)
+            }
+        }
 
         Box {
-            OutlinedButton(onClick = { colorMenuOpen = true }) {
+            OutlinedButton(
+                onClick = { colorMenuOpen = true },
+                border = BorderStroke(1.dp, Color.Black),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = PanelTextColor)
+            ) {
                 Box(
                     modifier = Modifier
                         .size(20.dp)
@@ -71,7 +145,7 @@ fun ToolPanel(
                         .border(1.dp, Color.DarkGray, CircleShape)
                 )
                 Spacer(Modifier.width(8.dp))
-                Text("Color")
+                Text("Color", style = PanelTextStyle)
             }
 
             DropdownMenu(
@@ -80,21 +154,21 @@ fun ToolPanel(
                 modifier = Modifier.width(280.dp)
             ) {
                 Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                    Text("Red: ${(red * 255).toInt()}")
+                    Text("Red: ${(red * 255).toInt()}", style = PanelTextStyle, color = PanelTextColor)
                     Slider(
                         value = red,
                         onValueChange = { red = it },
                         valueRange = 0f..1f
                     )
 
-                    Text("Green: ${(green * 255).toInt()}")
+                    Text("Green: ${(green * 255).toInt()}", style = PanelTextStyle, color = PanelTextColor)
                     Slider(
                         value = green,
                         onValueChange = { green = it },
                         valueRange = 0f..1f
                     )
 
-                    Text("Blue: ${(blue * 255).toInt()}")
+                    Text("Blue: ${(blue * 255).toInt()}", style = PanelTextStyle, color = PanelTextColor)
                     Slider(
                         value = blue,
                         onValueChange = { blue = it },
@@ -120,7 +194,7 @@ fun ToolPanel(
                             onColorChange(selectedColor)
                             colorMenuOpen = false
                         }) {
-                            Text("Select Color")
+                            Text("Select Color", style = PanelTextStyle)
                         }
                     }
                 }

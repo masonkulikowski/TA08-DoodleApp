@@ -19,6 +19,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.ta08_doodleapp.ui.theme.TA08DoodleAppTheme
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.unit.dp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,9 +48,12 @@ fun DoodleApp(modifier: Modifier = Modifier) {
     Column(modifier = modifier.fillMaxSize()) {
         ToolPanel(
             brushSize = brushSize,
+            brushColor = brushColor,
             onSizeChange = { brushSize = it },
             onColorChange = { brushColor = it },
         )
+
+        HorizontalDivider(thickness = 2.dp, color = Color.Black)
 
         DrawingPanel(
             modifier = Modifier.weight(1f),
